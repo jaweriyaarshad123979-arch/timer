@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <style> 
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+      overflow:hidden;
+    }
+
+    .main{
+      width:90%;
+      max-width:1200px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+      padding:40px;
+    }
+
+    .countdown-card{
+      width:100%;
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    #heading{
+      color:yellow;
+      font-size:50px;
+      text-shadow:0 0 10px rgba(241,196,15,0.5);
+    }
+
+    #months,#days,#hours,#minutes,#seconds{
+      width:170px;
+      height:170px;
+      background:rgba(255,255,255,0.12);
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition:0.4s;
+    }
+
+    #months:hover,#days:hover,#hours:hover,#minutes:hover,#seconds:hover{
+      transform:translateY(-10px) scale(1.05);
+      background:rgba(255,255,255,0.2);
+    }
+
+    p{
+      color:white;
+      text-align:center;
+      font-size:45px;
+      font-weight:bold;
+    }
+
+    span{
+      display:block;
+      font-size:20px;
+      color:#ffd369;
+      margin-top:10px;
+      text-transform:uppercase;
+      letter-spacing:2px;
+    }
+
+    @media(max-width:768px){
+
+      #heading{
+        font-size:35px;
+      }
+      #months,#days,#hours,#minutes,#seconds{
+        width:130px;
+        height:130px;
+      }
+
+      p{
+        font-size:32px;
+      }
+
+      span{
+        font-size:16px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <div class="countdown-card">
+    <h1 id="heading"><b>🌙Countdown To Eid-ul-Adha 2026🌙</b></h1>
+  </div>
+
+  <div id="months">
+    <p><span id="Month">Months</span></p>
+  </div>
+
+  <div id="days">
+    <p><span id="Days">Days</span></p>
+  </div>
+
+  <div id="hours">
+    <p><span id="Hours">Hours</span></p>
+  </div>
+
+  <div id="minutes">
+    <p><span id="Minutes">Minutes</span></p>
+  </div>
+
+  <div id="seconds">
+    <p><span id="Seconds">Seconds</span></p>
+  </div>
+
+</div>
+<!-- 
+    <script src="time.js"></script> -->
+
+ <script>
+  function countDown(){
+
+var now = new Date()
+
+console.log(now)
+console.log (now.getHours())
+console.log(now.getMinutes())
+console.log(now.getSeconds())
+console.log(now.getMilliseconds())
+
+
+
+var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+
+console.log(now.getDay())
+console.log(days[now.getDay()])
+console.log(now.getMilliseconds())
+
+// ramadan
+// var mySpecialDate=new Date(2026,1,17)
+
+
+// console.log(mySpecialDate.getTime())
+
+// var difference=  now.getTime()-mySpecialDate.getTime()
+
+// console.log(difference)
+
+// var days=Math.floor(difference/((1000*60*60*24)))
+
+// console.log(days)
+
+
+// Eid
+var mySpecialDate=new Date(2026,4,27)
+
+console.log(mySpecialDate.getTime())
+
+var difference= mySpecialDate.getTime()-now.getTime()
+
+console.log(difference)
+
+var months=Math.floor(difference/((1000*60*60*24*30.44)));
+var days=Math.floor(difference/((1000*60*60*24))%30.44);
+var hours=Math.floor(difference/((1000*60*60))%24);
+var minutes=Math.floor(difference/((1000*60))%60);
+var seconds=Math.floor(difference/((1000))%60);
+
+
+
+// console.log(Math.random())
+// console.log(Math.floor(23.45))
+// console.log(Math.ceil(23.89))
+
+   var monthsElement=document.getElementById("Month")
+   var daysElement = document.getElementById("Days");
+    var hoursElement = document.getElementById("Hours");
+    var minutesElement = document.getElementById("Minutes");
+    var secondsElement = document.getElementById("Seconds");
+  
+
+    monthsElement.innerText="Months:"+ months;
+    daysElement.innerText = "Days:"+days;
+    hoursElement.innerText = "Hours:"+hours;
+    minutesElement.innerText ="Minutes:"+ minutes;
+    secondsElement.innerText ="Seconds:"+ seconds;
+
+}
+
+countDown();
+
+setInterval(countDown ,1000);
+ </script>   
+</body>
+</html>
